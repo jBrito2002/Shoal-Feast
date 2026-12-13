@@ -1,0 +1,221 @@
+using System.Collections;
+using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+#endif
+
+public class PlayerController : MonoBehaviour
+{
+    [Header("Sprites y Estadísticas por Etapa (Índice 0 = Etapa 1)")]
+    public bool spriteFacesRight = true;
+    public Sprite[] stageSprites;       // asigna sprites distintos por evolución
+    public float[] stageScales = { 1f, 1.35f, 1.75f };
+    public float[] stageSpeeds = { 6f, 7f, 8f };
+    public float[] stageCameraSizes = { 5.5f, 7f, 8.5f };
+
+    [Header("Estado Actual")]
+    public int currentStage = 1; // 1, 2, 3...
+    public bool isAlive = true;
+
+    private Rigidbody2D rb;
+    private SpriteRenderer sr;
+    private Vector2 currentVel;
+    private Vector2 halfSize = Vector2.one * 0.5f;
+    private bool facingRight = true;
+    private bool isEvolving = false;
+    private float invulTimer = 0f;
+    private float pulseScale = 1f;
+
+    public bool IsVulnerable => isAlive && !isEvolving && invulTimer <= 0f;
+
+    void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        sr = GetComponent<SpriteRenderer>();
+    }
+
+    void Start()
+    {
+        ApplyStageVisuals(currentStage);
+        invulTimer = 2f;
+    }
+
+    void Update()
+    {
+        if (!isAlive) return;
+
+        float dt = Time.deltaTime;
+
+        // Parpadeo de invulnerabilidad
+        if (invulTimer > 0f)
+        {
+            invulTimer -= dt;
+            sr.enabled = invulTimer <= 0f || ((int)(Time.time * 12f)) % 2 == 0;
+        }
+        else
+        {
+            sr.enabled = true;
+        }
+
+        // Escala suave + pulso al evolucionar
+        int idx = Mathf.Clamp(currentStage - 1, 0, stageScales.Length - 1);
+        float targetScale = stageScales[idx] * pulseScale;
+        transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one * targetScale, 1f - Mathf.Exp(-8f * dt));
+
+        // Voltear e inclinar el pez según la dirección de nado
+        UpdateOrientation(currentVel, dt);
+    }
+
+    void FixedUpdate()
+    {
+        if (!isAlive || (LevelManager.instance != null && LevelManager.instance.IsGameEnded))
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        int idx = Mathf.Clamp(currentStage - 1, 0, stageSpeeds.Length - 1);
+        float maxSpeed = stageSpeeds[idx];
+        Vector2 desiredVel = ReadMoveInput() * maxSpeed;
+
+        currentVel = Vector2.MoveTowards(currentVel, desiredVel, maxSpeed * 6f * Time.fixedDeltaTime);
+        Vector2 nextPos = rb.position + currentVel * Time.fixedDeltaTime;
+
+        // Limitar dentro del océano configurado en LevelManager
+        if (LevelManager.instance != null)
+        {
+            nextPos = LevelManager.instance.ClampToWorld(nextPos, halfSize);
+        }
+
+        rb.MovePosition(nextPos);
+    }
+
+    Vector2 ReadMoveInput()
+    {
+        Vector2 move = Vector2.zero;
+
+#if ENABLE_INPUT_SYSTEM
+        var kb = Keyboard.current;
+        if (kb != null)
+        {
+            if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1f;
+            if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) move.x += 1f;
+            if (kb.sKey.isPressed || kb.downArrowKey.isPressed) move.y -= 1f;
+            if (kb.wKey.isPressed || kb.upArrowKey.isPressed) move.y += 1f;
+        }
+        if (move.sqrMagnitude > 0.01f) return move.normalized;
+
+        if (Mouse.current != null && Mouse.current.leftButton.isPressed && Camera.main != null)
+        {
+            Vector2 sp = Mouse.current.position.ReadValue();
+            Vector3 world = Camera.main.ScreenToWorldPoint(new Vector3(sp.x, sp.y, Mathf.Abs(Camera.main.transform.position.z)));
+            Vector2 diff = (Vector2)world - (Vector2)transform.position;
+            if (diff.magnitude > 0.3f) return diff.normalized * Mathf.Clamp01(diff.magnitude / 2f);
+        }
+#else
+        move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        if (move.sqrMagnitude > 0.01f) return move.normalized;
+
+        if (Input.GetMouseButton(0) && Camera.main != null)
+        {
+            Vector3 world = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, Mathf.Abs(Camera.main.transform.position.z)));
+            Vector2 diff = (Vector2)world - (Vector2)transform.position;
+            if (diff.magnitude > 0.3f) return diff.normalized * Mathf.Clamp01(diff.magnitude / 2f);
+        }
+#endif
+        return Vector2.zero;
+    }
+
+    void UpdateOrientation(Vector2 v, float dt)
+    {
+        if (Mathf.Abs(v.x) > 0.15f)
+            facingRight = v.x > 0f;
+
+        sr.flipX = facingRight ? !spriteFacesRight : spriteFacesRight;
+
+        float targetAngle = 0f;
+        if (v.sqrMagnitude > 0.2f)
+        {
+            float rawAngle = Mathf.Atan2(v.y, Mathf.Abs(v.x)) * Mathf.Rad2Deg * 0.45f;
+            targetAngle = Mathf.Clamp(facingRight ? rawAngle : -rawAngle, -25f, 25f);
+        }
+        transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, 0f, targetAngle), 1f - Mathf.Exp(-8f * dt));
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (!isAlive) return;
+
+        EdibleFish otherFish = other.GetComponent<EdibleFish>();
+        if (otherFish == null) return;
+
+        if (otherFish.requiredStage <= currentStage)
+        {
+            if (LevelManager.instance != null)
+                LevelManager.instance.AddScore(otherFish.pointsValue);
+
+            Destroy(other.gameObject);
+        }
+        else if (IsVulnerable)
+        {
+            isAlive = false;
+            sr.enabled = false;
+            currentVel = Vector2.zero;
+
+            if (LevelManager.instance != null)
+                LevelManager.instance.OnPlayerEaten();
+        }
+    }
+
+    public void EvolveTo(int newStage)
+    {
+        if (newStage <= currentStage) return;
+        StartCoroutine(EvolveRoutine(newStage));
+    }
+
+    IEnumerator EvolveRoutine(int newStage)
+    {
+        isEvolving = true;
+        float t = 0f;
+        while (t < 0.8f)
+        {
+            t += Time.deltaTime;
+            pulseScale = 1f + 0.15f * Mathf.Sin(t * 25f);
+            yield return null;
+        }
+        pulseScale = 1f;
+        currentStage = newStage;
+        ApplyStageVisuals(currentStage);
+        invulTimer = Mathf.Max(invulTimer, 1.2f);
+        isEvolving = false;
+    }
+
+    void ApplyStageVisuals(int stage)
+    {
+        int idx = Mathf.Clamp(stage - 1, 0, stageScales.Length - 1);
+        if (stageSprites != null && idx < stageSprites.Length && stageSprites[idx] != null)
+        {
+            sr.sprite = stageSprites[idx];
+        }
+        if (sr.sprite != null)
+        {
+            halfSize = sr.sprite.bounds.size * stageScales[idx] * 0.45f;
+        }
+    }
+
+    public void Respawn(Vector2 safePos)
+    {
+        transform.position = new Vector3(safePos.x, safePos.y, 0f);
+        transform.rotation = Quaternion.identity;
+        currentVel = Vector2.zero;
+        invulTimer = 2.5f;
+        isAlive = true;
+        sr.enabled = true;
+    }
+
+    public float GetTargetCameraSize()
+    {
+        int idx = Mathf.Clamp(currentStage - 1, 0, stageCameraSizes.Length - 1);
+        return stageCameraSizes[idx];
+    }
+}
