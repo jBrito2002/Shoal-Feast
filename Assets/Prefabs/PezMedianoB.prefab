@@ -153,7 +153,7 @@ MonoBehaviour:
   canChase: 1
   chaseRange: 3.5
   chaseSpeedMultiplier: 1.25
-  canFlee: 0
+  canFlee: 1
   fleeRange: 4.5
   fleeSpeedMultiplier: 1.4
   direction: 1

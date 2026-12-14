@@ -148,6 +148,13 @@ MonoBehaviour:
   pointsValue: 500
   swimSpeed: 4.2
   spriteFacesRight: 1
+  eatDuration: 0.4
+  canChase: 0
+  chaseRange: 6
+  chaseSpeedMultiplier: 1.35
+  canFlee: 1
+  fleeRange: 4.5
+  fleeSpeedMultiplier: 1.4
   direction: 1
 --- !u!95 &4595264069994377669
 Animator:
