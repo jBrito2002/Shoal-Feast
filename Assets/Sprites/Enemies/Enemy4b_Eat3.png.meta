@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f476c23f64173994fb9cf0ff628856d4
+guid: de4ef99961538c545b992333b3a4ebb1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2377001905630818651
-    second: Enemy5_Eat2_0
+      213: 4419183848053196728
+    second: Enemy4b_Eat3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,30 +98,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy5_Eat2_0
+      name: Enemy4b_Eat3_0
       rect:
         serializedVersion: 2
-        x: 16
-        y: 14
-        width: 3316
-        height: 1138
+        x: 3
+        y: 3
+        width: 739
+        height: 253
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5aec2785c51330fd0800000000000000
-      internalID: -2377001905630818651
+      spriteID: 8b7ca54cb48145d30800000000000000
+      internalID: 4419183848053196728
       vertices: []
       indices: 
       edges: []
@@ -150,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Enemy5_Eat2_0: -2377001905630818651
+      Enemy4b_Eat3_0: 4419183848053196728
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
