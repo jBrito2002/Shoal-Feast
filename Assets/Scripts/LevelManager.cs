@@ -69,6 +69,7 @@ public class LevelManager : MonoBehaviour
         if (currentScore >= winScore)
         {
             IsGameEnded = true;
+            if (AudioManager.instance != null) AudioManager.instance.PlayWin();
             if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
         }
     }
@@ -83,6 +84,7 @@ public class LevelManager : MonoBehaviour
         if (currentLives <= 0)
         {
             IsGameEnded = true;
+            if (AudioManager.instance != null) AudioManager.instance.PlayGameOver();
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
         }
         else
@@ -153,11 +155,13 @@ public class LevelManager : MonoBehaviour
 
     public void RetryLevel()
     {
+        if (AudioManager.instance != null) AudioManager.instance.PlayClick();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void LoadNextLevel()
     {
+        if (AudioManager.instance != null) AudioManager.instance.PlayClick();
         SceneManager.LoadScene(nextLevelName);
     }
 }

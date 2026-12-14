@@ -13,7 +13,17 @@ public class EdibleFish : MonoBehaviour
     public bool spriteFacesRight = true;
 
     [Header("Animación")]
-    public float eatDuration = 0.4f;   // un poco más que la duración del clip Eat
+    public float eatDuration = 0.4f;    // un poco más que la duración del clip Eat
+
+    [Header("Persecución Condicional (Nivel 2+)")]
+    public bool canChase = false;
+    public float chaseRange = 6f;
+    public float chaseSpeedMultiplier = 1.35f;
+
+    [Header("Huida Condicional (Presas Esquivas)")]
+    public bool canFlee = false;
+    public float fleeRange = 4.5f;
+    public float fleeSpeedMultiplier = 1.4f;
 
     private Animator anim;
     private bool isEating;
@@ -48,27 +58,82 @@ public class EdibleFish : MonoBehaviour
         if (isEating) return;            // se queda quieto mientras come
         if (swimSpeed <= 0f) return;
 
-        // Nado horizontal + leve ondulación vertical natural
-        float bobY = Mathf.Sin((Time.time + bobOffset) * 2.5f) * 0.35f;
-        Vector3 move = new Vector3(direction * swimSpeed, bobY, 0f) * Time.deltaTime;
-        transform.position += move;
+        bool isChasing = false;
+        bool isFleeing = false;
 
-        // Dar la vuelta si llega al borde del mapa
+        PlayerController player = LevelManager.instance != null ? LevelManager.instance.player : null;
+        if ((canChase || canFlee) && player != null && player.isAlive)
+        {
+            Vector2 toPlayer = (Vector2)player.transform.position - (Vector2)transform.position;
+            float dist = toPlayer.magnitude;
+
+            // Persigue solo si entra en rango, el jugador es vulnerable y su etapa es menor
+            if (canChase && player.IsVulnerable && player.currentStage < requiredStage && dist <= chaseRange)
+            {
+                isChasing = true;
+                Vector2 dir = dist > 0.001f ? toPlayer / dist : Vector2.right * direction;
+                MoveDirected(dir, swimSpeed * chaseSpeedMultiplier);
+            }
+            // Huye si el jugador ya puede comerlo y se acerca demasiado
+            else if (canFlee && player.currentStage >= requiredStage && dist <= fleeRange)
+            {
+                isFleeing = true;
+                Vector2 dir = dist > 0.001f ? -toPlayer / dist : Vector2.right * direction;
+                MoveDirected(dir, swimSpeed * fleeSpeedMultiplier);
+            }
+        }
+
+        // Patrulla original cuando no persigue ni huye
+        if (!isChasing && !isFleeing)
+        {
+            // Nado horizontal + leve ondulación vertical natural
+            float bobY = Mathf.Sin((Time.time + bobOffset) * 2.5f) * 0.35f;
+            Vector3 move = new Vector3(direction * swimSpeed, bobY, 0f) * Time.deltaTime;
+            transform.position += move;
+
+            // Dar la vuelta si llega al borde del mapa
+            if (LevelManager.instance != null)
+            {
+                float halfW = LevelManager.instance.worldWidth * 0.5f - 1f;
+                if (transform.position.x > halfW && direction > 0)
+                {
+                    direction = -1;
+                    UpdateFlip();
+                }
+                else if (transform.position.x < -halfW && direction < 0)
+                {
+                    direction = 1;
+                    UpdateFlip();
+                }
+            }
+        }
+
+        if (anim != null) anim.SetBool(IsMovingHash, true);
+    }
+
+    void MoveDirected(Vector2 dir, float speed)
+    {
+        Vector3 pos = transform.position + (Vector3)(dir * speed * Time.deltaTime);
+
         if (LevelManager.instance != null)
         {
             float halfW = LevelManager.instance.worldWidth * 0.5f - 1f;
-            if (transform.position.x > halfW && direction > 0)
+            float halfH = LevelManager.instance.worldHeight * 0.5f - 1f;
+            pos.x = Mathf.Clamp(pos.x, -halfW, halfW);
+            pos.y = Mathf.Clamp(pos.y, -halfH, halfH);
+        }
+
+        transform.position = pos;
+
+        if (Mathf.Abs(dir.x) > 0.05f)
+        {
+            int newDir = dir.x > 0f ? 1 : -1;
+            if (newDir != direction)
             {
-                direction = -1;
-                UpdateFlip();
-            }
-            else if (transform.position.x < -halfW && direction < 0)
-            {
-                direction = 1;
+                direction = newDir;
                 UpdateFlip();
             }
         }
-        if (anim != null) anim.SetBool(IsMovingHash, true);
     }
 
     public void UpdateFlip()
@@ -92,9 +157,23 @@ public class EdibleFish : MonoBehaviour
         StartCoroutine(EatRoutine());
     }
 
-IEnumerator EatRoutine()
-{
-    yield return new WaitForSeconds(eatDuration);
-    isEating = false;
-}
+    IEnumerator EatRoutine()
+    {
+        yield return new WaitForSeconds(eatDuration);
+        isEating = false;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        if (canChase)
+        {
+            Gizmos.color = new Color(1f, 0.3f, 0.2f, 0.5f);
+            Gizmos.DrawWireSphere(transform.position, chaseRange);
+        }
+        if (canFlee)
+        {
+            Gizmos.color = new Color(0.2f, 0.9f, 1f, 0.5f);
+            Gizmos.DrawWireSphere(transform.position, fleeRange);
+        }
+    }
 }

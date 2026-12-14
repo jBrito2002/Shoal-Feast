@@ -76,7 +76,6 @@ public class PlayerController : MonoBehaviour
         // Voltear e inclinar el pez según la dirección de nado
         UpdateOrientation(currentVel, dt);
         if (anim != null) anim.SetFloat(SpeedHash, currentVel.magnitude);
-
     }
 
     void FixedUpdate()
@@ -164,6 +163,8 @@ public class PlayerController : MonoBehaviour
 
         if (otherFish.requiredStage <= currentStage)
         {
+            if (AudioManager.instance != null) AudioManager.instance.PlayEat();
+
             if (LevelManager.instance != null)
                 LevelManager.instance.AddScore(otherFish.pointsValue);
 
@@ -173,6 +174,8 @@ public class PlayerController : MonoBehaviour
         }
         else if (IsVulnerable)
         {
+            if (AudioManager.instance != null) AudioManager.instance.PlayHurt();
+
             isAlive = false;
             currentVel = Vector2.zero;
             otherFish.PlayEat();                  // el enemigo anima su mordida
@@ -197,6 +200,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator EvolveRoutine(int newStage)
     {
         isEvolving = true;
+        if (AudioManager.instance != null) AudioManager.instance.PlayEvolve();
         if (anim != null) anim.SetTrigger(EvolveHash);   
         float t = 0f;
         while (t < evolveDuration)                       
