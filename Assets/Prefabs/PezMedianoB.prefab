@@ -21,6 +21,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5585936600683961398, guid: 59a10301ddc4f6a4e965f95a91b56e63, type: 3}
+      propertyPath: chaseRange
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5585936600683961398, guid: 59a10301ddc4f6a4e965f95a91b56e63, type: 3}
       propertyPath: chaseSpeedMultiplier
       value: 1.2
       objectReference: {fileID: 0}

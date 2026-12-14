@@ -17,8 +17,23 @@ public class PlayerController : MonoBehaviour
     public int currentStage = 1; // 1, 2, 3...
     public bool isAlive = true;
 
+    [Header("Hitbox por Etapa (X = largo, Y = alto)")]
+    public Vector2[] stageHitboxScales = {
+        new Vector2(0.85f, 0.85f), // Etapa 1
+        new Vector2(0.85f, 0.85f), // Etapa 2
+        new Vector2(0.82f, 0.78f), // Etapa 3
+        new Vector2(0.75f, 0.50f), // Etapa 4 (cuerpo alargado / aletas)
+        new Vector2(0.75f, 0.55f)  // Etapa 5
+    };
+    public Vector2[] stageHitboxOffsets; // Opcional: mueve el centro hacia la cabeza (ej. X = 0.15)
+
     private Rigidbody2D rb;
     private SpriteRenderer sr;
+    private BoxCollider2D boxCol;
+    private CapsuleCollider2D capsuleCol;
+    private CircleCollider2D circleCol;
+    private Vector2 baseColliderOffset;
+
     private Vector2 currentVel;
     private Vector2 halfSize = Vector2.one * 0.5f;
     private bool facingRight = true;
@@ -43,6 +58,9 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         anim = GetComponent<Animator>();
+        boxCol = GetComponent<BoxCollider2D>();
+        capsuleCol = GetComponent<CapsuleCollider2D>();
+        circleCol = GetComponent<CircleCollider2D>();
     }
 
     void Start()
@@ -143,7 +161,12 @@ public class PlayerController : MonoBehaviour
         if (Mathf.Abs(v.x) > 0.15f)
             facingRight = v.x > 0f;
 
-        sr.flipX = facingRight ? !spriteFacesRight : spriteFacesRight;
+        bool newFlipX = facingRight ? !spriteFacesRight : spriteFacesRight;
+        if (sr.flipX != newFlipX)
+        {
+            sr.flipX = newFlipX;
+            ApplyColliderOffset();
+        }
 
         float targetAngle = 0f;
         if (v.sqrMagnitude > 0.2f)
@@ -201,9 +224,9 @@ public class PlayerController : MonoBehaviour
     {
         isEvolving = true;
         if (AudioManager.instance != null) AudioManager.instance.PlayEvolve();
-        if (anim != null) anim.SetTrigger(EvolveHash);   
+        if (anim != null) anim.SetTrigger(EvolveHash);
         float t = 0f;
-        while (t < evolveDuration)                       
+        while (t < evolveDuration)
         {
             t += Time.deltaTime;
             pulseScale = 1f + 0.15f * Mathf.Sin(t * 25f);
@@ -219,16 +242,74 @@ public class PlayerController : MonoBehaviour
     void ApplyStageVisuals(int stage)
     {
         int idx = Mathf.Clamp(stage - 1, 0, stageScales.Length - 1);
+
+        if (anim != null && stageControllers != null && idx < stageControllers.Length && stageControllers[idx] != null)
+        {
+            anim.runtimeAnimatorController = stageControllers[idx];
+            anim.Rebind();
+            anim.Update(0f);
+        }
+
         if (stageSprites != null && idx < stageSprites.Length && stageSprites[idx] != null)
         {
             sr.sprite = stageSprites[idx];
         }
-        if (sr.sprite != null)
+
+        if (sr != null && sr.sprite != null)
         {
             halfSize = sr.sprite.bounds.size * stageScales[idx] * 0.45f;
+            UpdateHitbox();
         }
-        if (anim != null && stageControllers != null && idx < stageControllers.Length && stageControllers[idx] != null)
-            anim.runtimeAnimatorController = stageControllers[idx];
+    }
+
+    void UpdateHitbox()
+    {
+        if (sr == null || sr.sprite == null) return;
+
+        Vector2 hbScale = new Vector2(0.85f, 0.85f);
+        if (stageHitboxScales != null && stageHitboxScales.Length > 0)
+        {
+            int scaleIdx = Mathf.Clamp(currentStage - 1, 0, stageHitboxScales.Length - 1);
+            hbScale = stageHitboxScales[scaleIdx];
+        }
+
+        Vector2 spriteSize = new Vector2(
+            sr.sprite.bounds.size.x * hbScale.x,
+            sr.sprite.bounds.size.y * hbScale.y
+        );
+
+        Vector2 extraOffset = Vector2.zero;
+        if (stageHitboxOffsets != null && stageHitboxOffsets.Length > 0)
+        {
+            int offIdx = Mathf.Clamp(currentStage - 1, 0, stageHitboxOffsets.Length - 1);
+            extraOffset = stageHitboxOffsets[offIdx];
+        }
+
+        baseColliderOffset = (Vector2)sr.sprite.bounds.center + extraOffset;
+
+        if (boxCol != null)
+        {
+            boxCol.size = spriteSize;
+        }
+        if (capsuleCol != null)
+        {
+            capsuleCol.direction = spriteSize.x >= spriteSize.y ? CapsuleDirection2D.Horizontal : CapsuleDirection2D.Vertical;
+            capsuleCol.size = spriteSize;
+        }
+        if (circleCol != null)
+        {
+            circleCol.radius = Mathf.Max(spriteSize.x, spriteSize.y) * 0.5f;
+        }
+
+        ApplyColliderOffset();
+    }
+
+    void ApplyColliderOffset()
+    {
+        Vector2 adjustedOffset = new Vector2(sr.flipX ? -baseColliderOffset.x : baseColliderOffset.x, baseColliderOffset.y);
+        if (boxCol != null) boxCol.offset = adjustedOffset;
+        if (capsuleCol != null) capsuleCol.offset = adjustedOffset;
+        if (circleCol != null) circleCol.offset = adjustedOffset;
     }
 
     public void Respawn(Vector2 safePos)
