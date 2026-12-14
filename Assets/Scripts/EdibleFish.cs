@@ -12,6 +12,13 @@ public class EdibleFish : MonoBehaviour
     public float swimSpeed = 2.5f;      // 0 si es plancton/alga estática
     public bool spriteFacesRight = true;
 
+    [Header("Movimiento Aleatorio y Despawn")]
+    public float directionChangeInterval = 2.5f;     // Cada cuánto cambia de ángulo
+    [Range(0f, 75f)] public float maxSwimAngle = 35f; // Inclinación diagonal máxima (grados)
+    [Range(0f, 0.5f)] public float turnAroundChance = 0.15f; // Probabilidad de girar hacia el otro lado
+    public float despawnMargin = 3.5f;  // Distancia fuera del mapa antes de desaparecer
+    public float staticLifetime = 25f;  // Tiempo de vida para plancton estático (0 = infinito)
+
     [Header("Animación")]
     public float eatDuration = 0.4f;    // un poco más que la duración del clip Eat
 
@@ -33,7 +40,11 @@ public class EdibleFish : MonoBehaviour
     [HideInInspector] public int direction = 1; // 1 = derecha, -1 = izquierda
 
     private SpriteRenderer sr;
+    private Vector2 moveDir;
     private float bobOffset;
+    private float changeDirTimer;
+    private float lifeTimer;
+    private bool initializedBySpawner;
 
     void OnEnable()
     {
@@ -48,15 +59,48 @@ public class EdibleFish : MonoBehaviour
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
         bobOffset = Random.Range(0f, 10f);
+
+        if (!initializedBySpawner)
+        {
+            direction = Random.value < 0.5f ? 1 : -1;
+            PickRandomAngle(direction);
+        }
+
         UpdateFlip();
-        anim = GetComponent<Animator>();   // null en el plancton, y está bien
+    }
+
+    public void InitializeMovement(int horizontalDir)
+    {
+        direction = horizontalDir >= 0 ? 1 : -1;
+        initializedBySpawner = true;
+        PickRandomAngle(direction);
+        UpdateFlip();
+    }
+
+    void PickRandomAngle(int horizontalSign)
+    {
+        float angleRad = Random.Range(-maxSwimAngle, maxSwimAngle) * Mathf.Deg2Rad;
+        moveDir = new Vector2(Mathf.Cos(angleRad) * horizontalSign, Mathf.Sin(angleRad)).normalized;
+        changeDirTimer = directionChangeInterval * Random.Range(0.7f, 1.3f);
     }
 
     void Update()
     {
-        if (isEating) return;            // se queda quieto mientras come
-        if (swimSpeed <= 0f) return;
+        // Plancton o alga estática: desaparece tras su tiempo de vida para renovar el mapa
+        if (swimSpeed <= 0f)
+        {
+            if (staticLifetime > 0f)
+            {
+                lifeTimer += Time.deltaTime;
+                if (lifeTimer >= staticLifetime)
+                    Destroy(gameObject);
+            }
+            return;
+        }
+
+        if (isEating) return;
 
         bool isChasing = false;
         bool isFleeing = false;
@@ -71,51 +115,46 @@ public class EdibleFish : MonoBehaviour
             if (canChase && player.IsVulnerable && player.currentStage < requiredStage && dist <= chaseRange)
             {
                 isChasing = true;
-                Vector2 dir = dist > 0.001f ? toPlayer / dist : Vector2.right * direction;
-                MoveDirected(dir, swimSpeed * chaseSpeedMultiplier);
+                Vector2 dir = dist > 0.001f ? toPlayer / dist : moveDir;
+                MoveDirected(dir, swimSpeed * chaseSpeedMultiplier, clampInsideWorld: true);
             }
             // Huye si el jugador ya puede comerlo y se acerca demasiado
             else if (canFlee && player.currentStage >= requiredStage && dist <= fleeRange)
             {
                 isFleeing = true;
-                Vector2 dir = dist > 0.001f ? -toPlayer / dist : Vector2.right * direction;
-                MoveDirected(dir, swimSpeed * fleeSpeedMultiplier);
+                Vector2 dir = dist > 0.001f ? -toPlayer / dist : moveDir;
+                MoveDirected(dir, swimSpeed * fleeSpeedMultiplier, clampInsideWorld: false);
             }
         }
 
-        // Patrulla original cuando no persigue ni huye
+        // Nado libre con cambios aleatorios de trayectoria
         if (!isChasing && !isFleeing)
         {
-            // Nado horizontal + leve ondulación vertical natural
-            float bobY = Mathf.Sin((Time.time + bobOffset) * 2.5f) * 0.35f;
-            Vector3 move = new Vector3(direction * swimSpeed, bobY, 0f) * Time.deltaTime;
-            transform.position += move;
-
-            // Dar la vuelta si llega al borde del mapa
-            if (LevelManager.instance != null)
+            changeDirTimer -= Time.deltaTime;
+            if (changeDirTimer <= 0f)
             {
-                float halfW = LevelManager.instance.worldWidth * 0.5f - 1f;
-                if (transform.position.x > halfW && direction > 0)
-                {
-                    direction = -1;
-                    UpdateFlip();
-                }
-                else if (transform.position.x < -halfW && direction < 0)
-                {
-                    direction = 1;
-                    UpdateFlip();
-                }
+                if (Random.value < turnAroundChance)
+                    direction = -direction;
+
+                PickRandomAngle(direction);
+                UpdateFlip();
             }
+
+            float bobY = Mathf.Sin((Time.time + bobOffset) * 2.5f) * 0.25f;
+            Vector2 organicDir = (moveDir + new Vector2(0f, bobY)).normalized;
+            MoveDirected(organicDir, swimSpeed, clampInsideWorld: false);
         }
 
         if (anim != null) anim.SetBool(IsMovingHash, true);
+
+        CheckOutOfBounds();
     }
 
-    void MoveDirected(Vector2 dir, float speed)
+    void MoveDirected(Vector2 dir, float speed, bool clampInsideWorld)
     {
         Vector3 pos = transform.position + (Vector3)(dir * speed * Time.deltaTime);
 
-        if (LevelManager.instance != null)
+        if (clampInsideWorld && LevelManager.instance != null)
         {
             float halfW = LevelManager.instance.worldWidth * 0.5f - 1f;
             float halfH = LevelManager.instance.worldHeight * 0.5f - 1f;
@@ -133,6 +172,19 @@ public class EdibleFish : MonoBehaviour
                 direction = newDir;
                 UpdateFlip();
             }
+        }
+    }
+
+    void CheckOutOfBounds()
+    {
+        if (LevelManager.instance == null) return;
+
+        float limitX = LevelManager.instance.worldWidth * 0.5f + despawnMargin;
+        float limitY = LevelManager.instance.worldHeight * 0.5f + despawnMargin;
+
+        if (Mathf.Abs(transform.position.x) > limitX || Mathf.Abs(transform.position.y) > limitY)
+        {
+            Destroy(gameObject);
         }
     }
 
