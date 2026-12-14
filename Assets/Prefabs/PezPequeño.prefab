@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7957566713300521817}
   - component: {fileID: 1782898022167646449}
   - component: {fileID: 819011502571857526}
+  - component: {fileID: -4650526314953452120}
   m_Layer: 0
   m_Name: "PezPeque\xF1o"
   m_TagString: Untagged
@@ -143,8 +144,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64302fa9ccb562c4ba01c9f0948660f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EdibleFish
-  requiredStage: 1
-  pointsValue: 25
+  requiredStage: 2
+  pointsValue: 5
   swimSpeed: 2.5
   spriteFacesRight: 1
   direction: 1
+--- !u!95 &-4650526314953452120
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7468485783400686635}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a80c3795b0cc6fb4aad7addeaa6c630d, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

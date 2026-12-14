@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EdibleFish
   requiredStage: 1
-  pointsValue: 15
-  swimSpeed: 0
+  pointsValue: 1
+  swimSpeed: 0.5
   spriteFacesRight: 1
   direction: 1

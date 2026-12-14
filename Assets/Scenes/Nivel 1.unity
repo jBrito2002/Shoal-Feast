@@ -206,7 +206,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.4331987, y: 1.4331987, z: 1.4331987}
+  m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -562,11 +562,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b172bb1d54925d43b7bbeb75fe04b6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  worldWidth: 40
-  worldHeight: 22
+  worldWidth: 80
+  worldHeight: 44
   startingLives: 3
-  winScore: 500
-  stageThresholds: 00000000640000002c010000i
+  winScore: 5000
+  stageThresholds: 000000000a00000032000000f4010000e8030000i
   nextLevelName: Level2
   player: {fileID: 925203396}
   scoreText: {fileID: 1788474141}
@@ -1009,6 +1009,7 @@ GameObject:
   - component: {fileID: 925203393}
   - component: {fileID: 925203392}
   - component: {fileID: 925203396}
+  - component: {fileID: 925203397}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1168,21 +1169,62 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   spriteFacesRight: 1
-  stageSprites: []
+  stageSprites:
+  - {fileID: 9209861737169509367, guid: 7bc75966dde6f3a4f8072885ba998242, type: 3}
+  - {fileID: 6804616112204084043, guid: 9f68f7960e77f2d4e87dbf5eebebe950, type: 3}
+  - {fileID: -8451016406471279272, guid: 2403b76c103de4942805f640557d8a6d, type: 3}
+  - {fileID: -3571948275140879184, guid: aa6729f31c76c7944a2a3c98204b97df, type: 3}
+  - {fileID: 7944678073485646539, guid: 0c367e5ce7226fe42aa10a86a7155771, type: 3}
   stageScales:
   - 1
-  - 1.35
-  - 1.75
+  - 1.15
+  - 1.3
+  - 1.45
+  - 1.6
   stageSpeeds:
   - 6
   - 7
   - 8
+  - 9
+  - 10
   stageCameraSizes:
-  - 5.5
+  - 5
   - 7
-  - 8.5
+  - 10
+  - 12
+  - 15
   currentStage: 1
   isAlive: 1
+  stageControllers:
+  - {fileID: 9100000, guid: d5a9564ff41587a45bb54245f34380b7, type: 2}
+  - {fileID: 22100000, guid: 05d8dedcc9a24ad4a983b284417f2441, type: 2}
+  - {fileID: 22100000, guid: 3310f2e3b1a85544bac0fb797e61e0a9, type: 2}
+  - {fileID: 22100000, guid: 16fbc9f384c46da44961049c45542932, type: 2}
+  - {fileID: 22100000, guid: b5e8c14ae7250c245a443a7ba4702d90, type: 2}
+  evolveDuration: 0.8
+  eatenHideDelay: 0.2
+--- !u!95 &925203397
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925203391}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d5a9564ff41587a45bb54245f34380b7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &983224825
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214,15 +1256,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
   species:
   - prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
-    targetCount: 15
+    targetCount: 50
   - prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
-    targetCount: 8
+    targetCount: 30
   - prefab: {fileID: 3812008153266031435, guid: 59a10301ddc4f6a4e965f95a91b56e63, type: 3}
-    targetCount: 4
+    targetCount: 20
   - prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
-    targetCount: 2
+    targetCount: 10
   - prefab: {fileID: 3584728618856751229, guid: a7c3a97a2791c754cb64a6d0e1d5af63, type: 3}
-    targetCount: 1
+    targetCount: 5
   checkInterval: 0.5
 --- !u!4 &983224827
 Transform:
@@ -1299,7 +1341,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
+  far clip plane: 500
   field of view: 60
   orthographic: 1
   orthographic size: 5

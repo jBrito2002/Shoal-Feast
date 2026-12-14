@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 9118394103818419524}
   - component: {fileID: 9182487759682265094}
   - component: {fileID: 5210441475247441530}
+  - component: {fileID: 4595264069994377669}
   m_Layer: 0
   m_Name: Depredador
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.8, y: 1.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -143,8 +144,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64302fa9ccb562c4ba01c9f0948660f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EdibleFish
-  requiredStage: 4
-  pointsValue: 300
+  requiredStage: 5
+  pointsValue: 500
   swimSpeed: 4.2
   spriteFacesRight: 1
   direction: 1
+--- !u!95 &4595264069994377669
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3584728618856751229}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 22100000, guid: 7d3bdbcc98aa597448cef1526e5550d0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

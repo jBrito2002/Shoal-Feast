@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +11,14 @@ public class EdibleFish : MonoBehaviour
     public int pointsValue = 25;        // Puntos al ser comido
     public float swimSpeed = 2.5f;      // 0 si es plancton/alga estática
     public bool spriteFacesRight = true;
+
+    [Header("Animación")]
+    public float eatDuration = 0.4f;   // un poco más que la duración del clip Eat
+
+    private Animator anim;
+    private bool isEating;
+    static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
+    static readonly int EatHash      = Animator.StringToHash("Eat");
 
     [HideInInspector] public int direction = 1; // 1 = derecha, -1 = izquierda
 
@@ -31,10 +40,12 @@ public class EdibleFish : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         bobOffset = Random.Range(0f, 10f);
         UpdateFlip();
+        anim = GetComponent<Animator>();   // null en el plancton, y está bien
     }
 
     void Update()
     {
+        if (isEating) return;            // se queda quieto mientras come
         if (swimSpeed <= 0f) return;
 
         // Nado horizontal + leve ondulación vertical natural
@@ -57,6 +68,7 @@ public class EdibleFish : MonoBehaviour
                 UpdateFlip();
             }
         }
+        if (anim != null) anim.SetBool(IsMovingHash, true);
     }
 
     public void UpdateFlip()
@@ -67,4 +79,22 @@ public class EdibleFish : MonoBehaviour
             sr.flipX = (direction > 0) ? !spriteFacesRight : spriteFacesRight;
         }
     }
+
+    public void PlayEat()
+    {
+        if (isEating) return;
+        isEating = true;
+        if (anim != null)
+        {
+            anim.SetBool(IsMovingHash, false);
+            anim.SetTrigger(EatHash);
+        }
+        StartCoroutine(EatRoutine());
+    }
+
+IEnumerator EatRoutine()
+{
+    yield return new WaitForSeconds(eatDuration);
+    isEating = false;
+}
 }

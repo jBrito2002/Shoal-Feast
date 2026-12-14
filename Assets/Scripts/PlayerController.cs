@@ -28,10 +28,21 @@ public class PlayerController : MonoBehaviour
 
     public bool IsVulnerable => isAlive && !isEvolving && invulTimer <= 0f;
 
+    [Header("Animación")]
+    public RuntimeAnimatorController[] stageControllers; // 0 = Player_Base, 1 = Fish2_Override...
+    public float evolveDuration = 0.8f;   // = duración del clip Evo
+    public float eatenHideDelay = 0.2f;   // tiempo que se ve al jugador antes de desaparecer al ser comido
+
+    private Animator anim;
+    static readonly int SpeedHash  = Animator.StringToHash("Speed");
+    static readonly int EatHash    = Animator.StringToHash("Eat");
+    static readonly int EvolveHash = Animator.StringToHash("Evolve");
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
     }
 
     void Start()
@@ -64,6 +75,8 @@ public class PlayerController : MonoBehaviour
 
         // Voltear e inclinar el pez según la dirección de nado
         UpdateOrientation(currentVel, dt);
+        if (anim != null) anim.SetFloat(SpeedHash, currentVel.magnitude);
+
     }
 
     void FixedUpdate()
@@ -154,17 +167,25 @@ public class PlayerController : MonoBehaviour
             if (LevelManager.instance != null)
                 LevelManager.instance.AddScore(otherFish.pointsValue);
 
+            if (anim != null && !isEvolving) anim.SetTrigger(EatHash);
+
             Destroy(other.gameObject);
         }
         else if (IsVulnerable)
         {
             isAlive = false;
-            sr.enabled = false;
             currentVel = Vector2.zero;
-
-            if (LevelManager.instance != null)
-                LevelManager.instance.OnPlayerEaten();
+            otherFish.PlayEat();                  // el enemigo anima su mordida
+            StartCoroutine(EatenRoutine());
         }
+    }
+
+    IEnumerator EatenRoutine()
+    {
+        yield return new WaitForSeconds(eatenHideDelay);
+        sr.enabled = false;
+        if (LevelManager.instance != null)
+            LevelManager.instance.OnPlayerEaten();
     }
 
     public void EvolveTo(int newStage)
@@ -176,8 +197,9 @@ public class PlayerController : MonoBehaviour
     IEnumerator EvolveRoutine(int newStage)
     {
         isEvolving = true;
+        if (anim != null) anim.SetTrigger(EvolveHash);   
         float t = 0f;
-        while (t < 0.8f)
+        while (t < evolveDuration)                       
         {
             t += Time.deltaTime;
             pulseScale = 1f + 0.15f * Mathf.Sin(t * 25f);
@@ -201,6 +223,8 @@ public class PlayerController : MonoBehaviour
         {
             halfSize = sr.sprite.bounds.size * stageScales[idx] * 0.45f;
         }
+        if (anim != null && stageControllers != null && idx < stageControllers.Length && stageControllers[idx] != null)
+            anim.runtimeAnimatorController = stageControllers[idx];
     }
 
     public void Respawn(Vector2 safePos)
