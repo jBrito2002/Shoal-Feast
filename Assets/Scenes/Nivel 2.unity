@@ -2091,6 +2091,13 @@ MonoBehaviour:
   - 15
   currentStage: 1
   isAlive: 1
+  stageHitboxScales:
+  - {x: 0.85, y: 0.85}
+  - {x: 0.85, y: 0.85}
+  - {x: 0.82, y: 0.78}
+  - {x: 0.75, y: 0.5}
+  - {x: 0.75, y: 0.55}
+  stageHitboxOffsets: []
   stageControllers:
   - {fileID: 9100000, guid: d5a9564ff41587a45bb54245f34380b7, type: 2}
   - {fileID: 22100000, guid: 05d8dedcc9a24ad4a983b284417f2441, type: 2}
@@ -2151,17 +2158,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
   species:
-  - prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
-    targetCount: 50
-  - prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
-    targetCount: 30
-  - prefab: {fileID: 3341800283476665097, guid: bcb8d7d4f43ab9349b44000210bbe870, type: 3}
-    targetCount: 20
-  - prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
-    targetCount: 10
-  - prefab: {fileID: 481395257669174415, guid: a7ee4a818e73d3b4da4ed20031eefaca, type: 3}
-    targetCount: 5
-  checkInterval: 0.5
+  - displayName: 'Plankton  [E1: 20% | E4: 20%]'
+    prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
+    probabilidades:
+      etapa1: 25
+      etapa2: 25
+      etapa3: 25
+      etapa4: 25
+      etapa5: 25
+  - displayName: "PezPeque\xF1o  [E1: 20% | E4: 20%]"
+    prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
+    probabilidades:
+      etapa1: 25
+      etapa2: 25
+      etapa3: 25
+      etapa4: 25
+      etapa5: 25
+  - displayName: 'PezMedianoB  [E1: 20% | E4: 20%]'
+    prefab: {fileID: 3341800283476665097, guid: bcb8d7d4f43ab9349b44000210bbe870, type: 3}
+    probabilidades:
+      etapa1: 25
+      etapa2: 25
+      etapa3: 25
+      etapa4: 25
+      etapa5: 25
+  - displayName: 'Calamar  [E1: 20% | E4: 20%]'
+    prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
+    probabilidades:
+      etapa1: 25
+      etapa2: 25
+      etapa3: 25
+      etapa4: 25
+      etapa5: 25
+  - displayName: 'DepredadorB  [E1: 20% | E4: 20%]'
+    prefab: {fileID: 481395257669174415, guid: a7ee4a818e73d3b4da4ed20031eefaca, type: 3}
+    probabilidades:
+      etapa1: 25
+      etapa2: 25
+      etapa3: 25
+      etapa4: 25
+      etapa5: 25
+  initialSpawnCount: 34
+  maxActiveFish: 60
+  minSpawnInterval: 0.5
+  maxSpawnInterval: 1
+  edgeSpawnOffset: 1.5
 --- !u!4 &983224827
 Transform:
   m_ObjectHideFlags: 0
