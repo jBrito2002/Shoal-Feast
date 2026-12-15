@@ -1455,6 +1455,12 @@ MonoBehaviour:
   panelRoot: {fileID: 1958569236}
   content: {fileID: 1532990232}
   groups:
+  - title: Objetivo
+    entries:
+    - action: Mision
+      input: Come todo lo que puedas
+    - action: Meta
+      input: Consigue 5000 puntos
   - title: Movimiento
     entries:
     - action: Mover

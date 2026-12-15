@@ -8,13 +8,13 @@ public class LevelManager : MonoBehaviour
     public static LevelManager instance;
 
     [Header("Dimensiones del Escenario")]
-    public float worldWidth = 40f;
-    public float worldHeight = 22f;
+    public float worldWidth = 80f;
+    public float worldHeight = 44f;
 
     [Header("Progresión y Reglas del Nivel")]
     public int startingLives = 3;
-    public int winScore = 500;
-    public int[] stageThresholds = { 0, 100, 300 }; // Índice 0 = Etapa 1, Índice 1 = Etapa 2...
+    public int winScore = 5000;
+    public int[] stageThresholds = { 0, 10, 50, 500, 5000 }; // Índice 0 = Etapa 1, Índice 1 = Etapa 2...
     public string nextLevelName = "Level2";
 
     [Header("Referencias de Escena y UI")]
@@ -69,6 +69,7 @@ public class LevelManager : MonoBehaviour
         if (currentScore >= winScore)
         {
             IsGameEnded = true;
+            if (currentScore > winScore) scoreText.text = "Puntos: 5000";
             if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
         }
     }
@@ -143,7 +144,7 @@ public class LevelManager : MonoBehaviour
     void UpdateUI()
     {
         if (scoreText != null)
-            scoreText.text = $"Puntos: {currentScore} / {winScore}";
+            scoreText.text = $"Puntos: {currentScore}";
 
         if (stageText != null && player != null)
             stageText.text = $"Etapa: {player.currentStage}";

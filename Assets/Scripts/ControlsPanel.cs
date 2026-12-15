@@ -6,7 +6,6 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
-/// <summary>Una fila de la tabla de controles: qué hace y con qué se hace.</summary>
 [System.Serializable]
 public class ControlEntry
 {
@@ -21,7 +20,6 @@ public class ControlEntry
     }
 }
 
-/// <summary>Un bloque de la tabla con su título: "Movimiento", "Habilidades"...</summary>
 [System.Serializable]
 public class ControlGroup
 {
@@ -35,11 +33,6 @@ public class ControlGroup
     }
 }
 
-/// <summary>
-/// Panel que muestra los controles del juego. Las filas NO están hechas a mano en la escena:
-/// se construyen desde la lista "groups", así que añadir una habilidad nueva es añadir una línea
-/// (en el Inspector o con AddControl), sin tocar el diseño del panel.
-/// </summary>
 public class ControlsPanel : MonoBehaviour
 {
     [Header("Referencias de la escena")]
@@ -65,7 +58,6 @@ public class ControlsPanel : MonoBehaviour
 
     public bool IsOpen => panelRoot != null && panelRoot.activeSelf;
 
-    /// <summary>Unity lo llama al añadir el componente: deja la lista ya llena y editable.</summary>
     void Reset()
     {
         groups = DefaultGroups();
@@ -73,16 +65,20 @@ public class ControlsPanel : MonoBehaviour
 
     static List<ControlGroup> DefaultGroups()
     {
+        ControlGroup objective = new ControlGroup("Objetivo");
+        objective.entries.Add(new ControlEntry("Mision:", "Come todo lo que puedas para seguir creciendo"));
+        objective.entries.Add(new ControlEntry("Meta:", "Consigue 5000 puntos"));
+        
         ControlGroup movement = new ControlGroup("Movimiento");
         movement.entries.Add(new ControlEntry("Mover", "W A S D  /  Flechas"));
         movement.entries.Add(new ControlEntry("Nadar hacia el cursor", "Mantener clic izquierdo"));
 
         // FUTURO: los grupos sin filas no se muestran. Cuando exista una habilidad,
-        // añade aquí su fila (o en el Inspector). Ejemplo:
-        //     abilities.entries.Add(new ControlEntry("Embestida", "Espacio"));
+        // se añade aquí su fila (o en el Inspector).
         ControlGroup abilities = new ControlGroup("Habilidades");
 
         return new List<ControlGroup> { movement, abilities };
+
     }
 
     void Awake()

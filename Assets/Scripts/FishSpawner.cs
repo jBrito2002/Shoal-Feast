@@ -52,10 +52,10 @@ public class FishSpawner : MonoBehaviour
     public List<FishSpeciesEntry> species = new List<FishSpeciesEntry>();
 
     [Header("Control de Spawn Infinito")]
-    public int initialSpawnCount = 12;    // Peces iniciales al cargar el nivel
-    public int maxActiveFish = 28;        // Límite máximo simultáneo en escena
-    public float minSpawnInterval = 0.7f; // Tiempo mínimo entre apariciones
-    public float maxSpawnInterval = 2.0f; // Tiempo máximo entre apariciones
+    public int initialSpawnCount = 18;    // Peces iniciales al cargar el nivel
+    public int maxActiveFish = 30;        // Límite máximo simultáneo en escena
+    public float minSpawnInterval = 0.4f; // Tiempo mínimo entre apariciones
+    public float maxSpawnInterval = 1.7f; // Tiempo máximo entre apariciones
 
     [Header("Márgenes de Aparición")]
     public float edgeSpawnOffset = 1.5f;  // Distancia fuera del borde izquierdo/derecho al nacer
