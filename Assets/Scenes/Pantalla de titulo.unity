@@ -849,7 +849,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Play
+  m_text: Jugar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a1f3ec87ab25dce4e9778ee1809a094d, type: 2}
   m_sharedMaterial: {fileID: 6120983905897061635, guid: a1f3ec87ab25dce4e9778ee1809a094d, type: 2}
