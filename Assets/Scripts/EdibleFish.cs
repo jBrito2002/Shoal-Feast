@@ -32,6 +32,9 @@ public class EdibleFish : MonoBehaviour
     public float fleeRange = 4.5f;
     public float fleeSpeedMultiplier = 1.4f;
 
+    [Header("Audio")]
+    public EatSound eatSound = EatSound.Small;   // Small: pez pequeno y mediano | Big: calamar y depredador
+
     private Animator anim;
     private bool isEating;
     static readonly int IsMovingHash = Animator.StringToHash("IsMoving");
@@ -201,6 +204,7 @@ public class EdibleFish : MonoBehaviour
     {
         if (isEating) return;
         isEating = true;
+        AudioManager.PlayEat(eatSound);
         if (anim != null)
         {
             anim.SetBool(IsMovingHash, false);

@@ -9,9 +9,9 @@ public class PlayerController : MonoBehaviour
     [Header("Sprites y Estadísticas por Etapa (Índice 0 = Etapa 1)")]
     public bool spriteFacesRight = true;
     public Sprite[] stageSprites;       // asigna sprites distintos por evolución
-    public float[] stageScales = { 1f, 1.35f, 1.75f };
-    public float[] stageSpeeds = { 6f, 7f, 8f };
-    public float[] stageCameraSizes = { 5.5f, 7f, 8.5f };
+    public float[] stageScales = { 1f, 1.15f, 1.3f, 1.45f, 1.6f };
+    public float[] stageSpeeds = { 6f, 7f, 8f, 9f, 10f };
+    public float[] stageCameraSizes = { 5f, 7f, 10f, 12f, 15f };
 
     [Header("Estado Actual")]
     public int currentStage = 1; // 1, 2, 3...
@@ -47,6 +47,9 @@ public class PlayerController : MonoBehaviour
     public RuntimeAnimatorController[] stageControllers; // 0 = Player_Base, 1 = Fish2_Override...
     public float evolveDuration = 0.8f;   // = duración del clip Evo
     public float eatenHideDelay = 0.2f;   // tiempo que se ve al jugador antes de desaparecer al ser comido
+
+    [Header("Audio")]
+    public int bigEatFromStage = 4;   // desde esta etapa suena el sonido de comer grande
 
     private Animator anim;
     static readonly int SpeedHash  = Animator.StringToHash("Speed");
@@ -186,8 +189,8 @@ public class PlayerController : MonoBehaviour
 
         if (otherFish.requiredStage <= currentStage)
         {
-            if (AudioManager.instance != null) AudioManager.instance.PlayEat();
-
+            AudioManager.PlayEat(currentStage >= bigEatFromStage ? EatSound.Big : EatSound.Small);
+            
             if (LevelManager.instance != null)
                 LevelManager.instance.AddScore(otherFish.pointsValue);
 
@@ -197,8 +200,7 @@ public class PlayerController : MonoBehaviour
         }
         else if (IsVulnerable)
         {
-            if (AudioManager.instance != null) AudioManager.instance.PlayHurt();
-
+            
             isAlive = false;
             currentVel = Vector2.zero;
             otherFish.PlayEat();                  // el enemigo anima su mordida
@@ -223,7 +225,7 @@ public class PlayerController : MonoBehaviour
     IEnumerator EvolveRoutine(int newStage)
     {
         isEvolving = true;
-        if (AudioManager.instance != null) AudioManager.instance.PlayEvolve();
+        AudioManager.PlayEvolve();
         if (anim != null) anim.SetTrigger(EvolveHash);
         float t = 0f;
         while (t < evolveDuration)

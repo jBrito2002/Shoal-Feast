@@ -160,6 +160,7 @@ MonoBehaviour:
   canFlee: 1
   fleeRange: 4.5
   fleeSpeedMultiplier: 1.4
+  eatSound: 1
   direction: 1
 --- !u!95 &-4468259487682486405
 Animator:
