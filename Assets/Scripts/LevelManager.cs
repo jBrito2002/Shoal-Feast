@@ -15,8 +15,9 @@ public class LevelManager : MonoBehaviour
     public int startingLives = 3;
     public int winScore = 5000;
     public int[] stageThresholds = { 0, 10, 50, 500, 5000 };
-    public string nextLevelName = "Nivel 2";
+    public string nextLevelName = "Level2";
     public string mainMenuName = "MainMenu";
+    public bool isFirstLevel = false;
     public bool isFinalLevel = false;
 
     [Header("Referencias de Escena y UI")]
@@ -29,6 +30,10 @@ public class LevelManager : MonoBehaviour
 
     private int currentScore = 0;
     private int currentLives;
+    private int snapshotScore;
+    private float snapshotTime;
+    private int snapshotFish;
+
     public bool IsGameEnded { get; private set; }
 
     void Awake()
@@ -38,9 +43,15 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
         currentLives = startingLives;
         IsGameEnded = false;
+
+        if (isFirstLevel)
+            GameSessionState.Instance.ResetSession();
+
+        snapshotScore = GameSessionState.Instance.totalScore;
+        snapshotTime = GameSessionState.Instance.totalTime;
+        snapshotFish = GameSessionState.Instance.totalFishEaten;
 
         if (levelCompletePanel != null) levelCompletePanel.SetActive(false);
         if (gameOverPanel != null) gameOverPanel.SetActive(false);
@@ -48,11 +59,21 @@ public class LevelManager : MonoBehaviour
         UpdateUI();
     }
 
+    void Update()
+    {
+        if (!IsGameEnded)
+        {
+            GameSessionState.Instance.totalTime += Time.deltaTime;
+        }
+    }
+
     public void AddScore(int points)
     {
         if (IsGameEnded) return;
 
         currentScore += points;
+        GameSessionState.Instance.totalScore += points;
+        GameSessionState.Instance.totalFishEaten++;
 
         int targetStage = 1;
         for (int i = 0; i < stageThresholds.Length; i++)
@@ -71,15 +92,9 @@ public class LevelManager : MonoBehaviour
         if (currentScore >= winScore)
         {
             IsGameEnded = true;
-            Time.timeScale = 0f;
             if (currentScore > winScore && scoreText != null)
                 scoreText.text = $"Puntos: {winScore}";
-            if (levelCompletePanel != null)
-            {
-                levelCompletePanel.SetActive(true);
-            }
-            AudioManager.StopMusic();
-            AudioManager.PlayWin();
+            if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
         }
     }
 
@@ -93,8 +108,6 @@ public class LevelManager : MonoBehaviour
         if (currentLives <= 0)
         {
             IsGameEnded = true;
-            Time.timeScale = 0f;
-            AudioManager.StopMusic();
             AudioManager.PlayLose();
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
         }
@@ -167,6 +180,7 @@ public class LevelManager : MonoBehaviour
     public void RetryLevel()
     {
         Time.timeScale = 1f;
+        GameSessionState.Instance.RestoreSnapshot(snapshotScore, snapshotTime, snapshotFish);
         AudioManager.PlayLose();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
@@ -185,6 +199,7 @@ public class LevelManager : MonoBehaviour
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;
+        GameSessionState.Instance.ResetSession();
         SceneManager.LoadScene(mainMenuName);
     }
 }
