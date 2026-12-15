@@ -38,6 +38,7 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
+        Time.timeScale = 1f;
         currentLives = startingLives;
         IsGameEnded = false;
 
@@ -70,9 +71,15 @@ public class LevelManager : MonoBehaviour
         if (currentScore >= winScore)
         {
             IsGameEnded = true;
+            Time.timeScale = 0f;
             if (currentScore > winScore && scoreText != null)
                 scoreText.text = $"Puntos: {winScore}";
-            if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
+            if (levelCompletePanel != null)
+            {
+                levelCompletePanel.SetActive(true);
+            }
+            AudioManager.StopMusic();
+            AudioManager.PlayWin();
         }
     }
 
@@ -86,6 +93,8 @@ public class LevelManager : MonoBehaviour
         if (currentLives <= 0)
         {
             IsGameEnded = true;
+            Time.timeScale = 0f;
+            AudioManager.StopMusic();
             AudioManager.PlayLose();
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
         }
