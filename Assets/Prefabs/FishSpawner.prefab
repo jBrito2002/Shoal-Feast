@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4401847323199942098
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7393799876126236777}
+  - component: {fileID: 4453495063053532412}
+  m_Layer: 0
+  m_Name: FishSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7393799876126236777
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4401847323199942098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4453495063053532412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4401847323199942098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e835323a9032844690ca3be18067189, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
+  species:
+  - displayName: 'Plankton  [E1: 46% | E4: 0%]'
+    prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
+    probabilidades:
+      etapa1: 80
+      etapa2: 50
+      etapa3: 20
+      etapa4: 0
+      etapa5: 0
+  - displayName: "PezPeque\xF1o  [E1: 34% | E4: 19%]"
+    prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
+    probabilidades:
+      etapa1: 60
+      etapa2: 80
+      etapa3: 60
+      etapa4: 40
+      etapa5: 0
+  - displayName: 'PezMediano  [E1: 20% | E4: 28%]'
+    prefab: {fileID: 3812008153266031435, guid: 59a10301ddc4f6a4e965f95a91b56e63, type: 3}
+    probabilidades:
+      etapa1: 35
+      etapa2: 55
+      etapa3: 70
+      etapa4: 60
+      etapa5: 50
+  - displayName: 'Calamar  [E1: 0% | E4: 30%]'
+    prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
+    probabilidades:
+      etapa1: 0
+      etapa2: 15
+      etapa3: 45
+      etapa4: 65
+      etapa5: 60
+  - displayName: 'Depredador  [E1: 0% | E4: 23%]'
+    prefab: {fileID: 3584728618856751229, guid: a7c3a97a2791c754cb64a6d0e1d5af63, type: 3}
+    probabilidades:
+      etapa1: 0
+      etapa2: 0
+      etapa3: 20
+      etapa4: 50
+      etapa5: 70
+  initialSpawnCount: 18
+  maxActiveFish: 30
+  minSpawnInterval: 0.7
+  maxSpawnInterval: 2
+  edgeSpawnOffset: 1.5

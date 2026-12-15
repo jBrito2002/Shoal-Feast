@@ -1600,6 +1600,91 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 569720927}
   m_CullTransparentMesh: 1
+--- !u!1001 &632901269
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4401847323199942098, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_Name
+      value: FishSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[2].prefab
+      value: 
+      objectReference: {fileID: 3341800283476665097, guid: bcb8d7d4f43ab9349b44000210bbe870, type: 3}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[4].prefab
+      value: 
+      objectReference: {fileID: 481395257669174415, guid: a7ee4a818e73d3b4da4ed20031eefaca, type: 3}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[0].displayName
+      value: 'Plankton  [E1: 48% | E4: 0%]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[1].displayName
+      value: "PezPeque\xF1o  [E1: 36% | E4: 19%]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[2].displayName
+      value: 'PezMedianoB  [E1: 15% | E4: 28%]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[4].displayName
+      value: 'DepredadorB  [E1: 0% | E4: 23%]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[2].probabilidades.etapa1
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 281.3355
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 58.13096
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
 --- !u!1 &693980653
 GameObject:
   m_ObjectHideFlags: 0
@@ -2128,96 +2213,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &983224825
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 983224827}
-  - component: {fileID: 983224826}
-  m_Layer: 0
-  m_Name: FishSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &983224826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 983224825}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e835323a9032844690ca3be18067189, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
-  species:
-  - displayName: 'Plankton  [E1: 20% | E4: 20%]'
-    prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
-    probabilidades:
-      etapa1: 25
-      etapa2: 25
-      etapa3: 25
-      etapa4: 25
-      etapa5: 25
-  - displayName: "PezPeque\xF1o  [E1: 20% | E4: 20%]"
-    prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
-    probabilidades:
-      etapa1: 25
-      etapa2: 25
-      etapa3: 25
-      etapa4: 25
-      etapa5: 25
-  - displayName: 'PezMedianoB  [E1: 20% | E4: 20%]'
-    prefab: {fileID: 3341800283476665097, guid: bcb8d7d4f43ab9349b44000210bbe870, type: 3}
-    probabilidades:
-      etapa1: 25
-      etapa2: 25
-      etapa3: 25
-      etapa4: 25
-      etapa5: 25
-  - displayName: 'Calamar  [E1: 20% | E4: 20%]'
-    prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
-    probabilidades:
-      etapa1: 25
-      etapa2: 25
-      etapa3: 25
-      etapa4: 25
-      etapa5: 25
-  - displayName: 'DepredadorB  [E1: 20% | E4: 20%]'
-    prefab: {fileID: 481395257669174415, guid: a7ee4a818e73d3b4da4ed20031eefaca, type: 3}
-    probabilidades:
-      etapa1: 25
-      etapa2: 25
-      etapa3: 25
-      etapa4: 25
-      etapa5: 25
-  initialSpawnCount: 34
-  maxActiveFish: 60
-  minSpawnInterval: 0.5
-  maxSpawnInterval: 1
-  edgeSpawnOffset: 1.5
---- !u!4 &983224827
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 983224825}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1053040397
 GameObject:
   m_ObjectHideFlags: 0
@@ -4296,7 +4291,7 @@ SceneRoots:
   - {fileID: 925203395}
   - {fileID: 4417022}
   - {fileID: 248046262}
-  - {fileID: 983224827}
+  - {fileID: 632901269}
   - {fileID: 1306551699}
   - {fileID: 1772372077}
   - {fileID: 693980654}

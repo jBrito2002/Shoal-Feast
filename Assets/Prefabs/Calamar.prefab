@@ -148,6 +148,11 @@ MonoBehaviour:
   pointsValue: 100
   swimSpeed: 3.8
   spriteFacesRight: 1
+  directionChangeInterval: 2.5
+  maxSwimAngle: 40
+  turnAroundChance: 0.18
+  despawnMargin: 3.5
+  staticLifetime: 25
   eatDuration: 0.4
   canChase: 0
   chaseRange: 6

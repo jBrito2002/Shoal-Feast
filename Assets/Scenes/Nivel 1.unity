@@ -1341,6 +1341,13 @@ MonoBehaviour:
   - 15
   currentStage: 1
   isAlive: 1
+  stageHitboxScales:
+  - {x: 0.85, y: 0.85}
+  - {x: 0.85, y: 0.85}
+  - {x: 0.82, y: 0.78}
+  - {x: 0.75, y: 0.5}
+  - {x: 0.75, y: 0.55}
+  stageHitboxOffsets: []
   stageControllers:
   - {fileID: 9100000, guid: d5a9564ff41587a45bb54245f34380b7, type: 2}
   - {fileID: 22100000, guid: 05d8dedcc9a24ad4a983b284417f2441, type: 2}
@@ -1371,62 +1378,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!1 &983224825
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 983224827}
-  - component: {fileID: 983224826}
-  m_Layer: 0
-  m_Name: FishSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: -5397416234189338067, guid: 0000000000000000d000000000000000, type: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &983224826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 983224825}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e835323a9032844690ca3be18067189, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FishSpawner
-  species:
-  - prefab: {fileID: 9079289420238190796, guid: cf5f6df2969d1d040a775b2805c8a124, type: 3}
-    targetCount: 50
-  - prefab: {fileID: 7468485783400686635, guid: 92e6ce06db1c98d44bc265645f334374, type: 3}
-    targetCount: 30
-  - prefab: {fileID: 3812008153266031435, guid: 59a10301ddc4f6a4e965f95a91b56e63, type: 3}
-    targetCount: 20
-  - prefab: {fileID: 8131185394793040713, guid: 38de20be24e4d874ab9f4ff8dbd921c2, type: 3}
-    targetCount: 10
-  - prefab: {fileID: 3584728618856751229, guid: a7c3a97a2791c754cb64a6d0e1d5af63, type: 3}
-    targetCount: 5
-  checkInterval: 0.5
---- !u!4 &983224827
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 983224825}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1053040397
 GameObject:
   m_ObjectHideFlags: 0
@@ -2524,6 +2475,79 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1885796950}
   m_CullTransparentMesh: 1
+--- !u!1001 &34914728698602241
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4401847323199942098, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_Name
+      value: FishSpawner
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[0].displayName
+      value: 'Plankton  [E1: 48% | E4: 0%]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[1].displayName
+      value: "PezPeque\xF1o  [E1: 36% | E4: 19%]"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[2].displayName
+      value: 'PezMediano  [E1: 15% | E4: 28%]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 4453495063053532412, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: species.Array.data[2].probabilidades.etapa1
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7393799876126236777, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3d262eb525d40b449bdd84afa1ddc112, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -2533,7 +2557,7 @@ SceneRoots:
   - {fileID: 925203395}
   - {fileID: 4417022}
   - {fileID: 248046262}
-  - {fileID: 983224827}
+  - {fileID: 34914728698602241}
   - {fileID: 1306551699}
   - {fileID: 1772372077}
   - {fileID: 502603566}

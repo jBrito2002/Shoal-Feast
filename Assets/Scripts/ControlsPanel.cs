@@ -98,14 +98,6 @@ public class ControlsPanel : MonoBehaviour
     // ------------------------------------------------------------------ abrir / cerrar
     public void Open()
     {
-        if (panelRoot == null)
-        {
-            Debug.LogWarning("ControlsPanel: falta asignar 'Panel Root' en el Inspector.", this);
-            return;
-        }
-        if (content == null)
-            Debug.LogWarning("ControlsPanel: falta asignar 'Content', el panel se abrirá vacío.", this);
-
         Rebuild();
         panelRoot.SetActive(true);
     }

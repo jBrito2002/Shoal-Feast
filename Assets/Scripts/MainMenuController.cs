@@ -13,11 +13,6 @@ public class MainMenuController : MonoBehaviour
 
     public void AbrirControles()
     {
-        if (controlsPanel == null)
-        {
-            Debug.LogWarning("MainMenuController: falta asignar 'Controls Panel' en el Inspector.", this);
-            return;
-        }
         controlsPanel.Open();
     }
 
