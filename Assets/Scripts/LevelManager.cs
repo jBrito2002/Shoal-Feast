@@ -14,8 +14,10 @@ public class LevelManager : MonoBehaviour
     [Header("Progresión y Reglas del Nivel")]
     public int startingLives = 3;
     public int winScore = 5000;
-    public int[] stageThresholds = { 0, 10, 50, 500, 5000 }; // Índice 0 = Etapa 1, Índice 1 = Etapa 2...
-    public string nextLevelName = "Level2";
+    public int[] stageThresholds = { 0, 10, 50, 500, 5000 };
+    public string nextLevelName = "Nivel 2";
+    public string mainMenuName = "MainMenu";
+    public bool isFinalLevel = false;
 
     [Header("Referencias de Escena y UI")]
     public PlayerController player;
@@ -51,7 +53,6 @@ public class LevelManager : MonoBehaviour
 
         currentScore += points;
 
-        // Verificar si alcanza una nueva etapa
         int targetStage = 1;
         for (int i = 0; i < stageThresholds.Length; i++)
         {
@@ -69,7 +70,8 @@ public class LevelManager : MonoBehaviour
         if (currentScore >= winScore)
         {
             IsGameEnded = true;
-            if (currentScore > winScore) scoreText.text = "Puntos: 5000";
+            if (currentScore > winScore && scoreText != null)
+                scoreText.text = $"Puntos: {winScore}";
             if (levelCompletePanel != null) levelCompletePanel.SetActive(true);
         }
     }
@@ -155,12 +157,25 @@ public class LevelManager : MonoBehaviour
 
     public void RetryLevel()
     {
+        Time.timeScale = 1f;
         AudioManager.PlayLose();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     public void LoadNextLevel()
     {
+        Time.timeScale = 1f;
+        if (isFinalLevel || string.IsNullOrEmpty(nextLevelName))
+        {
+            LoadMainMenu();
+            return;
+        }
         SceneManager.LoadScene(nextLevelName);
+    }
+
+    public void LoadMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(mainMenuName);
     }
 }

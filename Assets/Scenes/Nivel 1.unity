@@ -569,6 +569,8 @@ MonoBehaviour:
   winScore: 5000
   stageThresholds: 000000000a00000032000000f4010000e8030000i
   nextLevelName: Nivel 2
+  mainMenuName: Pantalla de titulo
+  isFinalLevel: 0
   player: {fileID: 925203396}
   scoreText: {fileID: 1788474141}
   stageText: {fileID: 569720929}
@@ -1074,7 +1076,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 248046261}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
-        m_MethodName: RetryLevel
+        m_MethodName: LoadMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

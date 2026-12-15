@@ -892,7 +892,9 @@ MonoBehaviour:
   startingLives: 3
   winScore: 5000
   stageThresholds: 000000000a00000032000000f4010000e8030000i
-  nextLevelName: Nivel 2
+  nextLevelName: 
+  mainMenuName: Pantalla de titulo
+  isFinalLevel: 1
   player: {fileID: 925203396}
   scoreText: {fileID: 1480224775}
   stageText: {fileID: 1594339274}
@@ -1481,7 +1483,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 248046261}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
-        m_MethodName: RetryLevel
+        m_MethodName: LoadMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4266,7 +4268,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 248046261}
         m_TargetAssemblyTypeName: LevelManager, Assembly-CSharp
-        m_MethodName: LoadNextLevel
+        m_MethodName: LoadMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
