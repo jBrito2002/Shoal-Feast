@@ -2,6 +2,16 @@
 
 Juego 2D hecho en Unity (C#) para la materia **Lenguajes de Programación** (UEES). Controlas un pez que debe comerse a especies de menor etapa para crecer, evolucionar y superar los niveles sin que se lo coman los depredadores.
 
+## Capturas y Demo
+
+![Pantalla principal de Shoal Feast](docs/screenshots/main.png)
+
+| Demo 1 | Demo 2 |
+| :---: | :---: |
+| ![Demo de jugabilidad 1](docs/screenshots/Shoafeast1.gif) | ![Demo de jugabilidad 2](docs/screenshots/Shoalfeast2.gif) |
+
+![Nivel 2 en aguas profundas](docs/screenshots/abismo.png)
+
 ## Integrantes y distribución de trabajo
 
 | Integrante | GitHub | Escena a cargo | Trabajo realizado |
